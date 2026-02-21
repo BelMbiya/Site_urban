@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation - Ministère du Développement Rural RDC</title>
+    <link href="https://fonts.cdnfonts.com/css/montserrat" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-rdc: #0d6efd;
+            --jaune-rdc: #ffd000;
+            --rouge-rdc: #e3393a;
+            --bleu-fonce: #1e3a5f;
+            --gris-clair: #f8f9fa;
+            --bleu-gouv:#274285;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @font-face { font-family: 'Cooper Hewitt'; src: url('../fonts/cooper-hewitt.heavy (1).otf') format('opentype'); font-weight: 700; font-style: normal; }
+        @font-face { font-family: 'Cooper Hewitt'; src: url('../fonts/cooper-hewitt.medium.otf') format('opentype'); font-weight: 500; font-style: normal; }
+        body { font-family: 'Cooper Hewitt', 'CooperHewitt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: hidden; }
+        
+        .tricolor-top {
+            height: 3px;
+            background: linear-gradient(90deg, var(--bleu-rdc) 0 33.333%, var(--jaune-rdc) 33.333% 66.666%, var(--rouge-rdc) 66.666% 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+        }
+        
+        .navbar-custom {
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 1rem 0;
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 9998;
+        }
+        .navbar-custom .container{ position: relative; }
+        
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .navbar-custom .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .navbar-custom .brand-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--bleu-fonce);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-custom .brand-subtitle {
+            font-size: 0.75rem;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-custom .nav-link {
+            color: var(--bleu-fonce);
+            font-weight: 400;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.2rem !important;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--rouge-rdc);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--rouge-rdc);
+        }
+        
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            width: 80%;
+        }
+        /* Centered nav shared */
+        .navbar-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        .social-icons-nav { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: none; }
+        @media (min-width: 992px){ .social-icons-nav{ display: flex; gap: .75rem; } }
+        .social-icons-nav a { color: var(--bleu-fonce); font-size: 1.1rem; }
+        .social-icons-nav a:hover { color: var(--rouge-rdc); }
+        
+        /* Mobile menu styles */
+        .navbar-custom .navbar-collapse {
+            background: #fff;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-center {
+                position: static;
+                transform: none;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-custom .nav-link {
+                padding: 0.75rem 1rem !important;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .navbar-custom .nav-link:last-child {
+                border-bottom: none;
+            }
+            .social-icons-nav {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid #f0f0f0;
+            }
+        }
+        
+        .page-header {
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #274285 0%, #2d5a8a 100%);
+    padding: 120px 0 80px;
+    color: #fff;
+}
+
+/* ✅ Image incrustée dans le fond (avec opacité légère) */
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../drc.png'); /* remplace par ton image */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.50; /* Ajuste la transparence */
+    z-index: 1;
+}
+
+/* ✅ Superposition du dégradé bleu institutionnel */
+.page-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(39, 66, 133, 0.9) 0%, rgba(45, 90, 138, 0.9) 100%);
+    z-index: 2;
+}
+
+/* ✅ Contenu au-dessus des couches visuelles */
+.page-header .container {
+    position: relative;
+    z-index: 3;
+}
+        
+        .page-header h1 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header .breadcrumb-item {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .page-header .breadcrumb-item.active {
+            color: var(--jaune-rdc);
+        }
+        
+        .page-header .breadcrumb-item a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--bleu-fonce);
+            margin-bottom: 1rem;
+        }
+        
+        .section-label {
+            color: var(--rouge-rdc);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Accordion styles */
+        .accordion-custom {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .accordion-custom .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .accordion-custom .accordion-button {
+            background: #fff;
+            color: var(--bleu-fonce);
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .accordion-custom .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--bleu-rdc), #0a58ca);
+            color: #fff;
+        }
+        
+        .accordion-custom .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+        
+        .accordion-custom .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231e3a5f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        
+        .accordion-custom .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        
+        .accordion-custom .accordion-body {
+            background: #fff;
+            padding: 2rem;
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        .accordion-custom .accordion-body ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+        
+        .accordion-custom .accordion-body ul li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.8rem;
+        }
+        
+        .accordion-custom .accordion-body ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--rouge-rdc);
+            font-weight: 700;
+        }
+        
+        .detail-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--rouge-rdc);
+        }
+        
+        .detail-card h3 {
+            color: var(--bleu-fonce);
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-card h4 {
+            color: var(--bleu-rdc);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .detail-card ul li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 0.8rem;
+            color: #495057;
+            line-height: 1.7;
+        }
+        
+        .detail-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--rouge-rdc);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            background: var(--bleu-gouv);
+            color: #fff;
+            padding: 60px 0 0;
+        }
+        
+        .footer-title {
+            color: var(--jaune-rdc);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: #fff;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--jaune-rdc);
+            color: var(--bleu-fonce);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .tricolor-bottom {
+            height: 8px;
+            background: linear-gradient(90deg, var(--bleu-rdc) 0 33.333%, var(--jaune-rdc) 33.333% 66.666%, var(--rouge-rdc) 66.666% 100%);
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../logo.png" alt="Armoiries RDC" width="120" height="30">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav navbar-center align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="missions.html">Missions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="organisation.html">Organisation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="actualites.html">Actualités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="social-icons-nav d-none d-lg-flex">
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active">Organisation</li>
+                </ol>
+            </nav>
+            <h1>Structure Administrative</h1>
+            <p class="lead text-white" style="opacity: 0.95;">Une organisation efficace au service du développement rural</p>
+        </div>
+    </header>
+    
+    <section class="py-5" style="background: var(--gris-clair);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="section-label">Organigramme</div>
+                    <h2 class="section-title" style="color: var(--bleu-gouv);">Architecture Institutionnelle</h2>
+                    <p class="lead">Une structure organisée pour une efficacité optimale dans l'exécution de notre mandat national.</p>
+                </div>
+            </div>
+            
+            <div class="accordion accordion-custom" id="accordionOrganisation">
+                <div class="accordion-item" id="cabinet">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCabinet" aria-expanded="true" aria-controls="collapseCabinet">
+                            <i class="bi bi-person-badge me-3"></i>Cabinet du Ministre
+                        </button>
+                    </h2>
+                    <div id="collapseCabinet" class="accordion-collapse collapse show" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Le Cabinet assure l'appui direct au Ministre et coordonne le pilotage stratégique de toutes les activités du ministère.</p>
+                            <ul>
+                                <li>Conseil stratégique au Ministre dans l'exercice de ses fonctions</li>
+                                <li>Coordination des relations avec les autres ministères et institutions</li>
+                                <li>Gestion de la communication institutionnelle et des relations publiques</li>
+                                <li>Suivi de l'exécution des directives ministérielles</li>
+                                <li>Préparation des dossiers sensibles et des décisions importantes</li>
+                                <li>Interface entre le Ministre et l'administration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item" id="secretariat">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSecretariat" aria-expanded="false" aria-controls="collapseSecretariat">
+                            <i class="bi bi-building me-3"></i>Secrétariat Général du Ministère
+                        </button>
+                    </h2>
+                    <div id="collapseSecretariat" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Le Secrétariat Général coordonne l'ensemble des directions techniques et assure le suivi administratif central du ministère.</p>
+                            <ul>
+                                <li>Coordination de toutes les directions et services du ministère</li>
+                                <li>Supervision de l'exécution des programmes et projets</li>
+                                <li>Gestion administrative et financière centrale</li>
+                                <li>Préparation du budget et suivi de l'exécution budgétaire</li>
+                                <li>Gestion des ressources humaines du ministère</li>
+                                <li>Reporting régulier au Ministre sur l'état d'avancement des activités</li>
+                                <li>Interface avec les partenaires techniques et financiers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item" id="services-generaux">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseServices" aria-expanded="false" aria-controls="collapseServices">
+                            <i class="bi bi-gear me-3"></i>Services Généraux
+                        </button>
+                    </h2>
+                    <div id="collapseServices" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Support logistique et moyens généraux pour le fonctionnement optimal du ministère.</p>
+                            <ul>
+                                <li>Gestion des moyens matériels et équipements</li>
+                                <li>Maintenance des infrastructures</li>
+                                <li>Services de sécurité et d'accueil</li>
+                                <li>Gestion des archives et documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item" id="etudes-planification">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEtudes" aria-expanded="false" aria-controls="collapseEtudes">
+                            <i class="bi bi-graph-up me-3"></i>Études et Planification
+                        </button>
+                    </h2>
+                    <div id="collapseEtudes" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Planification stratégique et suivi-évaluation des programmes de développement rural.</p>
+                            <ul>
+                                <li>Élaboration des plans stratégiques sectoriels</li>
+                                <li>Programmation des interventions</li>
+                                <li>Suivi-évaluation des projets et programmes</li>
+                                <li>Production de statistiques rurales</li>
+                                <li>Études de faisabilité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item" id="developpement-communautaire">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCommunaute" aria-expanded="false" aria-controls="collapseCommunaute">
+                            <i class="bi bi-people me-3"></i>Développement Communautaire
+                        </button>
+                    </h2>
+                    <div id="collapseCommunaute" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Approches participatives et mobilisation sociale pour le développement local.</p>
+                            <ul>
+                                <li>Approches participatives</li>
+                                <li>Mobilisation et organisation communautaire</li>
+                                <li>Animation des groupes de base</li>
+                                <li>Promotion du genre</li>
+                                <li>Renforcement des capacités locales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item" id="economie-rurale">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEconomie" aria-expanded="false" aria-controls="collapseEconomie">
+                            <i class="bi bi-cash-coin me-3"></i>Économie Rurale
+                        </button>
+                    </h2>
+                    <div id="collapseEconomie" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Développement des chaînes de valeur et accès aux marchés pour les producteurs ruraux.</p>
+                            <ul>
+                                <li>Développement des chaînes de valeur</li>
+                                <li>Accès aux marchés</li>
+                                <li>Financement rural et microfinance</li>
+                                <li>Promotion de l'entrepreneuriat rural</li>
+                                <li>Coopératives et associations de producteurs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGenie" aria-expanded="false" aria-controls="collapseGenie">
+                            <i class="bi bi-cone-striped me-3"></i>Génie Rural
+                        </button>
+                    </h2>
+                    <div id="collapseGenie" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Construction et maintenance des infrastructures rurales de base.</p>
+                            <ul>
+                                <li>Construction d'infrastructures rurales</li>
+                                <li>Routes de desserte agricole</li>
+                                <li>Aménagements hydro-agricoles</li>
+                                <li>Adductions d'eau et forages</li>
+                                <li>Équipements communautaires</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnimation" aria-expanded="false" aria-controls="collapseAnimation">
+                            <i class="bi bi-broadcast me-3"></i>Animation et Vulgarisation
+                        </button>
+                    </h2>
+                    <div id="collapseAnimation" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Sensibilisation, vulgarisation et transfert de technologies vers les populations rurales.</p>
+                            <ul>
+                                <li>Vulgarisation agricole</li>
+                                <li>Transfert de technologies</li>
+                                <li>Sensibilisation des populations</li>
+                                <li>Formation des paysans</li>
+                                <li>Démonstrations et champs-écoles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInspection" aria-expanded="false" aria-controls="collapseInspection">
+                            <i class="bi bi-shield-check me-3"></i>Inspection
+                        </button>
+                    </h2>
+                    <div id="collapseInspection" class="accordion-collapse collapse" data-bs-parent="#accordionOrganisation">
+                        <div class="accordion-body">
+                            <p class="lead mb-3">Contrôle, audit et évaluation des programmes et projets de développement rural.</p>
+                            <ul>
+                                <li>Contrôle et audit des programmes</li>
+                                <li>Vérification de la conformité</li>
+                                <li>Évaluation des performances</li>
+                                <li>Recommandations d'amélioration</li>
+                                <li>Lutte contre la fraude</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tricolor-bottom"></div>
+    <footer id="contact" class="pt-5" style="background: var(--bleu-gouv); color:#fff;">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-4">
+                    <div class="mb-3 d-flex align-items-center">
+                        <img src="../logo.png" width="52" height="52" alt="RDC" class="me-2">
+                        <div class="fw-bold">Ministère du Développement Rural</div>
+                    </div>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Kinshasa-Gombe, RDC</li>
+                        <li><i class="bi bi-telephone me-2"></i>+243 840 018 006</li>
+                        <li><i class="bi bi-envelope me-2"></i>contact@devrural.gouv.cd</li>
+                    </ul>
+                    <div class="d-flex gap-2 social-links mt-2">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Accès Rapide</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="missions.html">Missions</a></li>
+                        <li><a href="organisation.html">Organisation</a></li>
+                        <li><a href="projets.html">Projets</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Enseignements</div>
+                    <ul class="footer-links">
+                        <li><a href="#">Système éducatif</a></li>
+                        <li><a href="#">Calendrier scolaire</a></li>
+                        <li><a href="#">Programmes scolaires</a></li>
+                        <li><a href="#">Formation continue</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Liens Utiles</div>
+                    <ul class="footer-links">
+                        <li><a href="https://communication.gouv.cd/" target="_blank">Min. Communication</a></li>
+                        <li><a href="#">Présidence</a></li>
+                        <li><a href="#">Primature</a></li>
+                        <li><a href="#">Assemblée Nationale</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light mt-4">
+            <div class="d-flex flex-column flex-md-row justify-content-center align-items-center pb-4 small">
+                <div>© 2025 Ministère du Développement Rural — Mentions Légales</div>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

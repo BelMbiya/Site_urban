@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Missions - Ministère du Développement Rural RDC</title>
+    <link href="https://fonts.cdnfonts.com/css/montserrat" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-rdc: #0d6efd;
+            --jaune-rdc: #ffd000;
+            --rouge-rdc: #e3393a;
+            --bleu-fonce: #1e3a5f;
+            --gris-clair: #f8f9fa;
+            --bleu-gouv:#274285;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @font-face { font-family: 'Cooper Hewitt'; src: url('../fonts/cooper-hewitt.heavy (1).otf') format('opentype'); font-weight: 700; font-style: normal; }
+        @font-face { font-family: 'Cooper Hewitt'; src: url('../fonts/cooper-hewitt.medium.otf') format('opentype'); font-weight: 500; font-style: normal; }
+        body { font-family: 'Cooper Hewitt', 'CooperHewitt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: hidden; }
+        
+        .tricolor-top {
+            height: 3px;
+            background: linear-gradient(90deg, var(--bleu-rdc) 0 33.333%, var(--jaune-rdc) 33.333% 66.666%, var(--rouge-rdc) 66.666% 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+        }
+        
+        .navbar-custom {
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 1rem 0;
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 9998;
+        }
+        .navbar-custom .container{ position: relative; }
+        
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .navbar-custom .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .navbar-custom .brand-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--bleu-fonce);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-custom .brand-subtitle {
+            font-size: 0.75rem;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-custom .nav-link {
+            color: var(--bleu-fonce);
+            font-weight: 400;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.2rem !important;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--rouge-rdc);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--rouge-rdc);
+        }
+        
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            width: 80%;
+        }
+        /* Centered nav shared */
+        .navbar-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        .social-icons-nav { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: none; }
+        @media (min-width: 992px){ .social-icons-nav{ display: flex; gap: .75rem; } }
+        .social-icons-nav a { color: var(--bleu-fonce); font-size: 1.1rem; }
+        .social-icons-nav a:hover { color: var(--rouge-rdc); }
+        
+        /* Mobile menu styles */
+        .navbar-custom .navbar-collapse {
+            background: #fff;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-center {
+                position: static;
+                transform: none;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-custom .nav-link {
+                padding: 0.75rem 1rem !important;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .navbar-custom .nav-link:last-child {
+                border-bottom: none;
+            }
+            .social-icons-nav {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid #f0f0f0;
+            }
+        }
+        
+        .page-header {
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #274285 0%, #2d5a8a 100%);
+    padding: 120px 0 80px;
+    color: #fff;
+}
+
+/* ✅ Image incrustée dans le fond (avec opacité légère) */
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../drc.png'); /* remplace par ton image */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.50; /* Ajuste la transparence */
+    z-index: 1;
+}
+
+/* ✅ Superposition du dégradé bleu institutionnel */
+.page-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(39, 66, 133, 0.9) 0%, rgba(45, 90, 138, 0.9) 100%);
+    z-index: 2;
+}
+
+/* ✅ Contenu au-dessus des couches visuelles */
+.page-header .container {
+    position: relative;
+    z-index: 3;
+}
+        
+        .page-header h1 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-header .breadcrumb-item {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .page-header .breadcrumb-item.active {
+            color: var(--jaune-rdc);
+        }
+        
+        .page-header .breadcrumb-item a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--bleu-fonce);
+            margin-bottom: 1rem;
+        }
+        
+        .section-label {
+            color: var(--rouge-rdc);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mission-card-detailed {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card-detailed::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--bleu-rdc), var(--jaune-rdc), var(--rouge-rdc));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        
+        .mission-icon-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--bleu-rdc), #0a58ca);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+        
+        .mission-card-detailed:hover .mission-icon-large {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, var(--rouge-rdc), #c92f30);
+        }
+        
+        .mission-card-detailed h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bleu-fonce);
+            margin-bottom: 1rem;
+        }
+        
+        .mission-card-detailed p {
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mission-card-detailed ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+        
+        .mission-card-detailed ul li {
+            color: #495057;
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .mission-card-detailed ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--rouge-rdc);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(13,110,253,0.05), rgba(255,208,0,0.05));
+            border-left: 4px solid var(--rouge-rdc);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+        
+        .highlight-box h3 {
+            color: var(--bleu-fonce);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .highlight-box p {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--bleu-rdc) 0%, #0a58ca 100%);
+            padding: 80px 0;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-cta {
+            background: var(--jaune-rdc);
+            color: var(--bleu-fonce);
+            padding: 15px 40px;
+            font-weight: 700;
+            border-radius: 10px;
+            border: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,208,0,0.4);
+            color: var(--bleu-fonce);
+        }
+        
+        footer {
+            background: var(--bleu-gouv);
+            color: #fff;
+            padding: 60px 0 0;
+        }
+        
+        .footer-title {
+            color: var(--jaune-rdc);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: #fff;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--jaune-rdc);
+            color: var(--bleu-fonce);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .tricolor-bottom {
+            height: 8px;
+            background: linear-gradient(90deg, var(--bleu-rdc) 0 33.333%, var(--jaune-rdc) 33.333% 66.666%, var(--rouge-rdc) 66.666% 100%);
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../logo.png" alt="Armoiries RDC" width="120" height="30">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav navbar-center align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="missions.html">Missions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="organisation.html">Organisation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="actualites.html">Actualités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="social-icons-nav d-none d-lg-flex">
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active">Missions</li>
+                </ol>
+            </nav>
+            <h1>Nos Missions & Attributions</h1>
+            <p class="lead text-white" style="opacity: 0.95;">Au cœur du développement rural de la République Démocratique du Congo</p>
+        </div>
+    </header>
+    
+    <section class="py-5" style="background: #fff;">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="section-label">Notre Mandat</div>
+                    <h2 class="section-title" style="color: var(--bleu-gouv);">Une Mission Stratégique pour le Développement National</h2>
+                    <p class="lead">Le Ministère du Développement Rural est responsable de la politique économique, socio-territoriale et environnementale en milieu rural et périurbain.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-diagram-3"></i></div>
+                        <h3>Projets de Développement</h3>
+                        <p>Élaboration et suivi rigoureux des projets de développement dans les milieux ruraux et périurbains.</p>
+                        <ul>
+                            <li>Identification des besoins locaux</li>
+                            <li>Conception de projets intégrés</li>
+                            <li>Suivi et évaluation continue</li>
+                            <li>Capitalisation des résultats</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-people"></i></div>
+                        <h3>Encadrement Paysan</h3>
+                        <p>Organisation et structuration des paysans en coopératives et associations performantes.</p>
+                        <ul>
+                            <li>Formation et renforcement de capacités</li>
+                            <li>Appui à la création de coopératives</li>
+                            <li>Développement de l'esprit associatif</li>
+                            <li>Accès aux financements ruraux</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-clipboard-data"></i></div>
+                        <h3>Politiques Rurales</h3>
+                        <p>Élaboration et conduite des politiques et stratégies de développement rural durable.</p>
+                        <ul>
+                            <li>Définition des orientations stratégiques</li>
+                            <li>Coordination intersectorielle</li>
+                            <li>Harmonisation des interventions</li>
+                            <li>Suivi des indicateurs nationaux</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-graph-up"></i></div>
+                        <h3>Production Agricole</h3>
+                        <p>Organisation et encadrement pour l'accroissement de la production agricole nationale.</p>
+                        <ul>
+                            <li>Vulgarisation de techniques modernes</li>
+                            <li>Distribution d'intrants agricoles</li>
+                            <li>Mécanisation progressive</li>
+                            <li>Amélioration de la productivité</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-geo-alt"></i></div>
+                        <h3>Aménagement de l'Espace Rural</h3>
+                        <p>Aménagement et équipement structuré de l'espace rural pour un développement harmonieux.</p>
+                        <ul>
+                            <li>Planification territoriale rurale</li>
+                            <li>Zonage et affectation des terres</li>
+                            <li>Création de pôles de croissance</li>
+                            <li>Développement des villages modèles</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-diagram-2"></i></div>
+                        <h3>Coordination & Intégration</h3>
+                        <p>Coordination et intégration des programmes de développement en milieu rural.</p>
+                        <ul>
+                            <li>Synergie entre acteurs</li>
+                            <li>Gestion de portefeuilles de projets</li>
+                            <li>Optimisation des ressources</li>
+                            <li>Éviter les doublons</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-heart"></i></div>
+                        <h3>Bien-être Social</h3>
+                        <p>Promotion du bien-être social des populations par la sensibilisation et l'animation.</p>
+                        <ul>
+                            <li>Programmes d'éducation communautaire</li>
+                            <li>Sensibilisation sanitaire</li>
+                            <li>Promotion de la cohésion sociale</li>
+                            <li>Animation rurale participative</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-water"></i></div>
+                        <h3>Pêche Rurale</h3>
+                        <p>Promotion et soutien actif de la pêche en milieu rural pour la sécurité alimentaire.</p>
+                        <ul>
+                            <li>Développement de la pisciculture</li>
+                            <li>Formation aux techniques de pêche</li>
+                            <li>Aménagement d'étangs piscicoles</li>
+                            <li>Valorisation des produits</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-hammer"></i></div>
+                        <h3>Infrastructures de Base</h3>
+                        <p>Construction, réhabilitation et entretien des infrastructures socio-économiques rurales.</p>
+                        <ul>
+                            <li>Routes de desserte agricole</li>
+                            <li>Adductions d'eau et forages</li>
+                            <li>Sources aménagées</li>
+                            <li>Équipements communautaires</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="mission-card-detailed">
+                        <div class="mission-icon-large"><i class="bi bi-lightning"></i></div>
+                        <h3>Électrification Rurale</h3>
+                        <p>Électrification rurale en collaboration avec les ministères compétents.</p>
+                        <ul>
+                            <li>Extension du réseau électrique</li>
+                            <li>Solutions d'énergie renouvelable</li>
+                            <li>Partenariats interministériels</li>
+                            <li>Accès universel à l'énergie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tricolor-bottom"></div>
+    <footer id="contact" class="pt-5" style="background: var(--bleu-gouv); color:#fff;">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-4">
+                    <div class="mb-3 d-flex align-items-center">
+                        <img src="../logo.png" width="52" height="52" alt="RDC" class="me-2">
+                        <div class="fw-bold">Ministère du Développement Rural</div>
+                    </div>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Kinshasa-Gombe, RDC</li>
+                        <li><i class="bi bi-telephone me-2"></i>+243 840 018 006</li>
+                        <li><i class="bi bi-envelope me-2"></i>contact@devrural.gouv.cd</li>
+                    </ul>
+                    <div class="d-flex gap-2 social-links mt-2">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Accès Rapide</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="missions.html">Missions</a></li>
+                        <li><a href="organisation.html">Organisation</a></li>
+                        <li><a href="projets.html">Projets</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Enseignements</div>
+                    <ul class="footer-links">
+                        <li><a href="#">Système éducatif</a></li>
+                        <li><a href="#">Calendrier scolaire</a></li>
+                        <li><a href="#">Programmes scolaires</a></li>
+                        <li><a href="#">Formation continue</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Liens Utiles</div>
+                    <ul class="footer-links">
+                        <li><a href="https://communication.gouv.cd/" target="_blank">Min. Communication</a></li>
+                        <li><a href="#">Présidence</a></li>
+                        <li><a href="#">Primature</a></li>
+                        <li><a href="#">Assemblée Nationale</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light mt-4">
+            <div class="d-flex flex-column flex-md-row justify-content-center align-items-center pb-4 small">
+                <div>© 2025 Ministère du Développement Rural — Mentions Légales</div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

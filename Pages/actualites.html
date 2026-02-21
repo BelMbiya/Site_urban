@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - Ministère du Développement Rural RDC</title>
+    <!-- Fonts & CSS -->
+    <link href="https://fonts.cdnfonts.com/css/montserrat" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --bleu-rdc:#0d6efd; --jaune-rdc:#ffd000; --rouge-rdc:#e3393a; --bleu-fonce:#1e3a5f; --gris-clair:#f8f9fa; --bleu-gouv:#274285;}
+        @font-face { font-family:'Cooper Hewitt'; src:url('../fonts/cooper-hewitt.heavy (1).otf') format('opentype'); font-weight:700; font-style:normal; }
+        @font-face { font-family:'Cooper Hewitt'; src:url('../fonts/cooper-hewitt.medium.otf') format('opentype'); font-weight:500; font-style:normal; }
+        html,body{ font-family:'Cooper Hewitt','CooperHewitt'; color:#1a1a1a; font-weight:500; }
+        .tricolor-top{ height:3px; background:linear-gradient(90deg,var(--bleu-rdc) 0 33.333%,var(--jaune-rdc) 33.333% 66.666%,var(--rouge-rdc) 66.666% 100%); position:fixed; top:0; left:0; right:0; z-index:9999; }
+        .navbar-custom{ background:#fff; box-shadow:0 2px 15px rgba(0,0,0,.08); padding:1rem 0; position:fixed; left:0; right:0; z-index:9998; }
+        .navbar-custom .container{ position:relative; }
+        .navbar-custom .nav-link{ color:var(--bleu-fonce); font-weight:400; font-size:.95rem; padding:.5rem 1.2rem!important; position:relative; }
+        .navbar-custom .nav-link::after{ content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:0; height:3px; background:var(--rouge-rdc); transition:width .3s ease; }
+        .navbar-custom .nav-link:hover,.navbar-custom .nav-link.active{ color:var(--rouge-rdc); }
+        .navbar-custom .nav-link:hover::after,.navbar-custom .nav-link.active::after{ width:80%; }
+         .navbar-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+         .social-icons-nav{ position:absolute; right:0; top:50%; transform:translateY(-50%); display:none; }
+         @media (min-width:992px){ .social-icons-nav{ display:flex; gap:.75rem; } }
+         .social-icons-nav a{ color:var(--bleu-fonce); font-size:1.1rem; }
+         .social-icons-nav a:hover{ color:var(--rouge-rdc); }
+         
+         /* Mobile menu styles */
+         .navbar-custom .navbar-collapse {
+             background: #fff;
+             margin-top: 1rem;
+             padding: 1rem;
+             border-radius: 8px;
+         }
+         
+         @media (max-width: 991px) {
+             .navbar-center {
+                 position: static;
+                 transform: none;
+                 width: 100%;
+                 text-align: center;
+             }
+             .navbar-custom .nav-link {
+                 padding: 0.75rem 1rem !important;
+                 border-bottom: 1px solid #f0f0f0;
+             }
+             .navbar-custom .nav-link:last-child {
+                 border-bottom: none;
+             }
+             .social-icons-nav {
+                 position: static;
+                 transform: none;
+                 justify-content: center;
+                 margin-top: 1rem;
+                 padding-top: 1rem;
+                 border-top: 1px solid #f0f0f0;
+             }
+         }
+        .page-header {
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #274285 0%, #2d5a8a 100%);
+    padding: 120px 0 80px;
+    color: #fff;
+}
+
+/* ✅ Image incrustée dans le fond (avec opacité légère) */
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../drc.png'); /* remplace par ton image */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.50; /* Ajuste la transparence */
+    z-index: 1;
+}
+
+/* ✅ Superposition du dégradé bleu institutionnel */
+.page-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(39, 66, 133, 0.9) 0%, rgba(45, 90, 138, 0.9) 100%);
+    z-index: 2;
+}
+
+/* ✅ Contenu au-dessus des couches visuelles */
+.page-header .container {
+    position: relative;
+    z-index: 3;
+}
+        .page-header h1{ font-size:clamp(2.5rem,4vw,3.5rem); font-weight:800; color:#fff; margin-bottom:1rem; }
+        .news-card{ background:#fff; border-radius:14px; box-shadow:0 5px 18px rgba(0,0,0,.08); border:2px solid transparent; transition:.3s ease; overflow:hidden; }
+        .news-card:hover{ transform:translateY(-8px); box-shadow:0 12px 30px rgba(0,0,0,.12); }
+        .news-thumb{ height:220px; object-fit:cover; width:100%; border-top-left-radius:14px; border-top-right-radius:14px; }
+        .news-meta{ font-size:.85rem; color:#6c757d; display:flex; align-items:center; gap:6px; }
+        .badge-cat{ background:var(--rouge-rdc); color:#fff; padding:6px 14px; border-radius:20px; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; display:inline-block; }
+        
+        /* Filter Navigation */
+        .filter-nav{ display:flex; gap:8px; justify-content:flex-start; flex-wrap:wrap; margin-bottom:40px; padding:20px 0; }
+        .filter-btn{ padding:10px 20px; border:none; background:#fff; color:var(--bleu-fonce); border-radius:4px; font-weight:600; font-size:.95rem; cursor:pointer; transition:all .3s ease; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+        .filter-btn:hover{ background:#f8f9fa; }
+        .filter-btn.active{ background:var(--bleu-gouv); color:#fff; box-shadow:0 2px 4px rgba(0,0,0,.15); }
+        
+        /* News Card Content */
+        .news-card-content{ padding:20px; }
+        .news-card-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; gap:15px; flex-wrap:wrap; }
+        .news-card-title{ font-size:1.4rem; font-weight:700; color:var(--bleu-fonce); margin-bottom:8px; line-height:1.3; }
+        .news-card-description{ color:#6c757d; font-size:.95rem; line-height:1.6; margin:0; }
+        
+         @media (max-width:768px){
+             .news-card-title{ font-size:1.2rem; }
+             .filter-nav{ gap:8px; }
+             .filter-btn{ padding:8px 18px; font-size:.9rem; }
+             .news-thumb{ height:180px; }
+         }
+        
+        /* Hidden class for filtering */
+        .news-item.hidden{ display:none!important; }
+        .footer-title{ color:var(--jaune-rdc); font-weight:700; font-size:1.1rem; margin-bottom:1.5rem; text-transform:uppercase; }
+        .section-label{ color:var(--rouge-rdc); font-weight:700; font-size:.9rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:.5rem; }
+        .section-title{ font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; color:var(--bleu-fonce); margin-bottom:1rem; }
+        .footer-links{ list-style:none; padding:0; }
+        .footer-links a{ color:rgba(255,255,255,.8); text-decoration:none; }
+        footer{ background:var(--bleu-gouv); color:#fff; padding:60px 0 0; }
+        .tricolor-bottom{ height:8px; background:linear-gradient(90deg,var(--bleu-rdc) 0 33.333%,var(--jaune-rdc) 33.333% 66.666%,var(--rouge-rdc) 66.666% 100%); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="../logo.png" alt="logo" width="120" height="30"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav navbar-center align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="missions.html">Missions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="organisation.html">Organisation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="actualites.html">Actualités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="social-icons-nav d-none d-lg-flex">
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html" style="color: rgba(255,255,255,.8);">Accueil</a></li>
+                    <li class="breadcrumb-item active" style="color: var(--jaune-rdc);">Actualités</li>
+                </ol>
+            </nav>
+            <h1>Dernières Actualités</h1>
+            <p class="lead text-white" style="opacity:.95;">Suivez les informations et actions du Développement Rural</p>
+        </div>
+    </header>
+
+    <section class="py-5" style="background:#f8f9fa;">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="section-title" style="color: var(--bleu-fonce); margin-bottom:20px; font-size:2.5rem;">À la Une</h2>
+                </div>
+            </div>
+            
+            <!-- Filter Navigation -->
+            <div class="filter-nav">
+                <button class="filter-btn active" data-filter="all">Toutes</button>
+                <button class="filter-btn" data-filter="gouvernance">Gouvernance</button>
+                <button class="filter-btn" data-filter="agriculture">Agriculture</button>
+                <button class="filter-btn" data-filter="developpement">Développement</button>
+                <button class="filter-btn" data-filter="education">Éducation</button>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 news-item" data-category="gouvernance">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Conseil des Ministres">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Gouvernance</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>31 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Dernier conseil des Ministres : Directives sur le développement rural</h3>
+                            <p class="news-card-description">Le Président de la République a donné des directives</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 news-item" data-category="agriculture">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Programme PROADER">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Agriculture</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>15 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Programme PROADER : Résultats encourageants au premier trimestre</h3>
+                            <p class="news-card-description">Le Programme d'Appui au Développement Rural affiche une amélioration significative</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 news-item" data-category="developpement">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80" alt="Infrastructure">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Développement</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>12 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Nouvelles routes rurales inaugurées</h3>
+                            <p class="news-card-description">Connexion de 15 villages aux réseaux routiers principaux</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 news-item" data-category="agriculture">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80" alt="Agriculture">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Agriculture</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>10 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Formation des agriculteurs aux nouvelles techniques</h3>
+                            <p class="news-card-description">Plus de 500 agriculteurs formés aux pratiques agricoles modernes</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 news-item" data-category="education">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Éducation">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Éducation</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>8 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Programme d'alphabétisation rurale</h3>
+                            <p class="news-card-description">Lancement d'un nouveau programme d'éducation dans les zones rurales</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 news-item" data-category="gouvernance">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80" alt="Réunion">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Gouvernance</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>5 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Réunion de coordination provinciale</h3>
+                            <p class="news-card-description">Coordination des actions de développement rural dans les provinces</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autres Actualités Section -->
+    <section class="py-5" style="background:#fff;">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="section-label">Autres actualités</div>
+                    <h2 class="section-title" style="color: var(--bleu-fonce); margin-bottom:15px;">Autres actualités</h2>
+                    <p style="color:#6c757d; max-width:600px; margin-bottom:0;">Retrouvez une sélection d'initiatives et d'actions menées par le Ministère sur l'ensemble du territoire.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 news-item" data-category="developpement">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="Hydraulique villageoise">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Développement</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>2 octobre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Mise en service d'ouvrages d'hydraulique villageoise</h3>
+                            <p class="news-card-description">Plus de 20 stations d'eau potable opérationnelles dans le Kasaï.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-3 news-item" data-category="agriculture">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=800&q=80" alt="Coopérative">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Agriculture</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>29 septembre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Coopératives agricoles : 1 200 membres formés</h3>
+                            <p class="news-card-description">Programme de renforcement des capacités dans les provinces de l'Est.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-3 news-item" data-category="education">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80" alt="Formation">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Éducation</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>24 septembre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Lancement des centres d'incubation rurale</h3>
+                            <p class="news-card-description">Des espaces de formation dédiés aux jeunes entrepreneurs ruraux.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-3 news-item" data-category="gouvernance">
+                    <article class="news-card h-100">
+                        <img class="news-thumb" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80" alt="Partenariat">
+                        <div class="news-card-content">
+                            <div class="news-card-header">
+                                <span class="badge-cat">Gouvernance</span>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>20 septembre 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="news-card-title">Signature de partenariats avec les ONG locales</h3>
+                            <p class="news-card-description">Une démarche collaborative pour accélérer les projets communautaires.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tricolor-bottom"></div>
+    <footer id="contact" class="pt-5">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-4">
+                    <div class="mb-3 d-flex align-items-center"><img src="../logo.png" width="52" height="52" alt="RDC" class="me-2"><div class="fw-bold">Ministère du Développement Rural</div></div>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Kinshasa-Gombe, RDC</li>
+                        <li><i class="bi bi-telephone me-2"></i>+243 840 018 006</li>
+                        <li><i class="bi bi-envelope me-2"></i>contact@devrural.gouv.cd</li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2"><div class="footer-title">Accès Rapide</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="missions.html">Missions</a></li>
+                        <li><a href="organisation.html">Organisation</a></li>
+                        <li><a href="projets.html">Projets</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2"><div class="footer-title">Enseignements</div>
+                    <ul class="footer-links">
+                        <li><a href="#">Système éducatif</a></li>
+                        <li><a href="#">Calendrier scolaire</a></li>
+                        <li><a href="#">Programmes scolaires</a></li>
+                        <li><a href="#">Formation continue</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2"><div class="footer-title">Liens Utiles</div>
+                    <ul class="footer-links">
+                        <li><a href="https://communication.gouv.cd/" target="_blank">Min. Communication</a></li>
+                        <li><a href="#">Présidence</a></li>
+                        <li><a href="#">Primature</a></li>
+                        <li><a href="#">Assemblée Nationale</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light mt-4">
+            <div class="d-flex flex-column flex-md-row justify-content-center align-items-center pb-4 small">
+                <div>© 2025 Ministère du Développement Rural — Mentions Légales</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const newsItems = document.querySelectorAll('.news-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Filter news items
+                newsItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.classList.remove('hidden');
+                    } else {
+                        const itemCategory = item.getAttribute('data-category');
+                        if (itemCategory === filterValue) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    }
+                });
+                
+                // Smooth scroll to news section
+                document.querySelector('.filter-nav').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest' 
+                });
+            });
+        });
+    </script>
+</body>
+</html>
